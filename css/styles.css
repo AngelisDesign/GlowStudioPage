@@ -164,6 +164,34 @@ body:has(a:hover) .cur-ring,body:has(button:hover) .cur-ring{
 .btn-wa{background:var(--lilac-pastel);color:white}
 .btn-wa::before{background:#25D366}
 
+/* Botón de reserva premium por WhatsApp: tarjeta-CTA con gradiente, brillo y elevación al hover */
+.btn-wa-lux{
+  display:inline-flex;align-items:center;gap:1.1rem;
+  padding:1.15rem 1.9rem;border-radius:18px;text-decoration:none;cursor:none;
+  background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);
+  color:white;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(18,140,126,.35);
+  transition:transform .35s cubic-bezier(.25,.46,.45,.94),box-shadow .35s
+}
+.btn-wa-lux:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 22px 48px rgba(18,140,126,.45)}
+/* Destello diagonal que atraviesa el botón al pasar el cursor */
+.btn-wa-lux::after{
+  content:'';position:absolute;top:0;left:-80%;width:60%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-20deg);transition:left .6s ease
+}
+.btn-wa-lux:hover::after{left:130%}
+.wa-lux-icon{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center
+}
+.wa-lux-text{display:flex;flex-direction:column;gap:.15rem;text-align:left}
+.wa-lux-title{font-family:var(--ff-sans);font-weight:700;font-size:1rem;letter-spacing:.01em}
+.wa-lux-sub{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.wa-lux-arrow{font-size:1.2rem;margin-left:.4rem;transition:transform .3s}
+.btn-wa-lux:hover .wa-lux-arrow{transform:translateX(5px)}
+
 .btn-cal{background:var(--rose-pastel);color:white;font-size:.88rem;padding:1rem 2.4rem}
 .btn-cal::before{background:var(--lilac-pastel)}
 
