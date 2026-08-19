@@ -68,6 +68,8 @@ gsap.timeline({delay:.2})
 document.querySelectorAll('.reveal').forEach((el,i)=>{
   // Configura la animación desde un estado inicial (desvanecido y desplazado 38px hacia abajo) hasta su estado final normal
   gsap.fromTo(el,{opacity:0,y:38},{opacity:1,y:0,duration:.9,ease:'power3.out',
+    // Limpia el transform inline al terminar para no bloquear los efectos :hover definidos en CSS
+    clearProps:'transform',
     // La animación se dispara cuando el borde superior del elemento alcanza el 88% de la altura del viewport ('top 88%')
     scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'},
     // Se añade un pequeño retraso basado en el índice del elemento para crear un sutil efecto en cascada (stagger) para elementos agrupados
